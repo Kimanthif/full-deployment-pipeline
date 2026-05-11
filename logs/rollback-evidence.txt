@@ -1,0 +1,19 @@
+ROLLBACK EVIDENCE - WEEK 7
+
+T0 (Fault Injected):
+Green service stopped via systemctl stop kk-api-green.service
+
+T1 (Rollback Triggered):
+[MONITOR FAIL] ROLLBACK TRIGGERED
+
+T2 (Rollback Completed):
+[ROLLBACK COMPLETE] Blue is now active
+
+Final State:
+Active: blue
+Previous: green
+
+Verification:
+curl http://127.0.0.1/health → {"version":"v1.3.0","environment":"blue"}
+cat /opt/kijanikiosk/.active-env → blue
+cat /opt/kijanikiosk/.previous-env → green
